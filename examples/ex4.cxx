@@ -16,7 +16,7 @@ static inline uint64_t getint() {
 }
 
 int main() {
-  timing::timeit _("ex4 fread");
+  timing::timeit _("ex4: fread + getint");
   fread(buf, 1, sizeof(buf), stdin);
 
   int n = getint();

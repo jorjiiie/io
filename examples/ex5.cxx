@@ -16,7 +16,7 @@ static inline uint64_t getint(const char *&p) {
 int main() {
   std::ios::sync_with_stdio(false);
   std::cin.tie(nullptr);
-  timing::timeit _("ex5 getline+getint");
+  timing::timeit _("ex5: getline + getint");
 
   std::string line;
   std::getline(std::cin, line);

@@ -7,7 +7,7 @@ int main() {
   std::ios::sync_with_stdio(false);
   cin.tie(nullptr);
 
-  timing::timeit _("ex2");
+  timing::timeit _("ex2: cin, sync_with_stdio(false)");
 
   int n;
   cin >> n;

@@ -30,7 +30,7 @@ static uint64_t xor_chunk(const char *begin, const char *end) {
 }
 
 int main() {
-  timing::timeit _("ex7 fread+threads");
+  timing::timeit _("ex7: fread + getint + threads");
 
   size_t len = fread(buf, 1, sizeof(buf), stdin);
   const char *file_end = buf + len;

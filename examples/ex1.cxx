@@ -4,7 +4,7 @@
 using namespace std;
 
 int main() {
-  timing::timeit timing("ex1");
+  timing::timeit _("ex1: cin >> uint64_t");
 
   int n;
   cin >> n;

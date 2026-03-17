@@ -9,7 +9,7 @@ TARGET   := io
 READCOUNT := libreadcount.dylib
 
 EXAMPLES := $(EXDIR)/ex1 $(EXDIR)/ex2 $(EXDIR)/ex3 $(EXDIR)/ex4 $(EXDIR)/ex5 $(EXDIR)/ex6 $(EXDIR)/ex7
-PROBED   := probed/ex1 probed/ex2 probed/ex3 probed/ex4 probed/ex5 probed/ex6 probed/ex7
+PROBED   := probed/ex1 probed/ex2 probed/ex2_2 probed/ex3 probed/ex4 probed/ex5 probed/ex6
 
 all: $(TARGET) $(READCOUNT) $(EXAMPLES) $(PROBED) generate
 
@@ -41,8 +41,14 @@ run-%: $(EXDIR)/% $(READCOUNT) input.txt
 probe-%: probed/% $(READCOUNT) input.txt
 	./probed/$* < input.txt
 
+run-all: $(EXAMPLES) $(READCOUNT) input.txt
+	@for e in $(EXAMPLES); do echo "=== $$e ===" && $(DYLD) ./$$e < input.txt; done
+
+probe-all: $(PROBED) input.txt
+	@for p in $(PROBED); do echo "=== $$p ===" && ./$$p < input.txt; done
+
 clean:
 	rm -f $(OBJECTS) $(TARGET) $(READCOUNT) input.txt
 	rm -f $(EXAMPLES) $(PROBED) probed/*.trace.json
 
-.PHONY: all clean generate run-% probe-%
+.PHONY: all clean generate run-% run-all probe-% probe-all

@@ -3,7 +3,7 @@
 #include "../src/timing.hxx"
 
 int main() {
-  timing::timeit _("ex3 stdio");
+  timing::timeit _("ex3: scanf");
   int n;
   ::scanf("%d", &n);
 

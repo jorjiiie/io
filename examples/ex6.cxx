@@ -15,7 +15,7 @@ static inline uint64_t getint(const char *&p) {
 }
 
 int main() {
-  timing::timeit _("ex6 mmap");
+  timing::timeit _("ex6: mmap + getint");
 
   struct stat st;
   fstat(STDIN_FILENO, &st);
