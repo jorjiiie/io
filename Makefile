@@ -8,7 +8,7 @@ OBJECTS  := $(SOURCES:.cxx=.o)
 TARGET   := io
 READCOUNT := libreadcount.dylib
 
-EXAMPLES := $(EXDIR)/ex1 $(EXDIR)/ex2 $(EXDIR)/ex3 $(EXDIR)/ex4 $(EXDIR)/ex5 $(EXDIR)/ex6 $(EXDIR)/ex7
+EXAMPLES := $(EXDIR)/ex1 $(EXDIR)/ex2 $(EXDIR)/ex3 $(EXDIR)/ex4 $(EXDIR)/ex5 $(EXDIR)/ex6 $(EXDIR)/ex7 $(EXDIR)/ex8
 PROBED   := probed/ex1 probed/ex2 probed/ex2_2 probed/ex3 probed/ex4 probed/ex5 probed/ex6
 
 all: $(TARGET) $(READCOUNT) $(EXAMPLES) $(PROBED) generate
