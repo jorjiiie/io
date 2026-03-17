@@ -1,0 +1,46 @@
+CompileFlags:
+  CompilationDatabase: build
+  Add:
+    # C++ Standard
+    - "-std=c++23"
+    
+    # Warning flags
+    - "-Wall"
+    - "-Wextra"
+    - "-Wpedantic"
+    - "-Wshadow"
+    - "-Wcast-align"
+    - "-Wunused"
+    - "-Wno-unused-parameter"
+    - "-Wnull-dereference"
+    - "-Wdouble-promotion"
+    - "-Wformat=2"
+    - "-Wimplicit-fallthrough"
+    
+    # Modern C++ warnings
+    - "-Wnon-virtual-dtor"
+    - "-Woverloaded-virtual"
+    - "-Wold-style-cast"
+
+    - Wno-sign-conversion
+    
+  # Remove flags that might cause issues
+  Remove:
+    - "-mno-*"
+
+Diagnostics:
+  UnusedIncludes: Strict
+  ClangTidy:
+    Add:
+      - modernize-*
+      - performance-*
+      - bugprone-*
+    Remove:
+      # Often too noisy
+      - modernize-use-trailing-return-type
+      - bugprone-narrowing-conversions
+      - modernize-avoid-c-arrays
+
+
+Completion:
+  AllScopes: Yes
